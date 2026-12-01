@@ -13,7 +13,7 @@ router.get("/qr/:businessId", async (req, res) => {
   }
 
   try {
-     const BASE_URL = "https://feedtrack-fe.onrender.com" || ENV.CLIENT_ORIGIN;
+     const BASE_URL = ENV.CLIENT_ORIGIN || "https://feedtrack-fe.onrender.com";
     const requiredUrl = `${BASE_URL}/?businessId=${encodeURIComponent(businessId)}`;
     const qrCode = await generateQRCode(requiredUrl);
 
